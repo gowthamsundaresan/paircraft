@@ -1,6 +1,6 @@
 [build-system]
 build-backend = "hatchling.build"
-requires = [ "hatchling>=1.28" ]
+requires = [ "hatchling>=1.33.0" ]
 
 [project]
 name = "paircraft"
@@ -30,10 +30,10 @@ dev = [
   "mypy>=1.18",
   "pip-audit>=2.9",
   "pre-commit>=4.3",
-  "pyproject-fmt>=2.6",
+  "pyproject-fmt>=2.31.2",
   "pytest>=8.4",
   "pytest-cov>=7",
-  "ruff>=0.14",
+  "ruff>=0.17.6",
   "scipy-stubs>=1.18.1.1",
   "yamllint>=1.37",
 ]
