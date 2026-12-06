@@ -66,6 +66,9 @@ development must use these same commands rather than equivalent variants.
 - Use SI units internally. Boundary adapters may accept domain units such as microtesla,
   millitesla, nanoseconds, or megahertz, but conversions must be explicit and tested.
 - Never silently mix magnetic field strength `H` with magnetic flux density `B`.
+- When source metadata and analysis code attach different values to the same nominal control, retain
+  both as separate provenance-bearing quantities; do not choose one or average them into a synthetic
+  measurement.
 - Never infer magnetic flux density `B` from coil current without a versioned, cited calibration;
   preserve the instrument current as a separate control/readback quantity.
 - Keep proposed magnetic fields separate from evidenced calibrated or measured fields; never invent
@@ -87,6 +90,9 @@ development must use these same commands rather than equivalent variants.
 - Content hashes alone do not authenticate that a deterministic scientific result came from the
   intended solver. Persisted sweep bundles must bind to an expected immutable plan and reproduce
   the canonical solver output before their numerical values or provenance are accepted.
+- Published equations, author code, and deposited numerical surfaces are separate evidence objects.
+  Require numerical conformance between them before treating an implementation as a reproduction;
+  a converged linear solve and conserved probability do not erase a source-surface mismatch.
 - Keep scientific eligibility, corpus assignment, and documented reuse rights as separate manifest
   decisions. A permissive license does not make a datum calibration evidence, and scientific value
   does not establish commercial computational-use rights.
@@ -98,8 +104,19 @@ development must use these same commands rather than equivalent variants.
 - A public or otherwise previously observed outcome is not prospective evaluation evidence. A
   prospective holdout must be sealed before the manifest assigns its evaluation role.
 - Never treat a best-fit parameter set as ground truth when the model is non-identifiable.
+- Keep synthetic curve-prediction success separate from physical-parameter identifiability. A
+  shared-parameter synthetic recovery count is an optimistic lower bound, not a wet-lab sample-size
+  recommendation, unless model discrepancy and variant-specific effects have been measured.
 - Never present retrospective fitting as prospective prediction.
+- A processed observation from a new protein does not make an existing model portable to that
+  protein. Require a system-specific forward map and cross-observable sensitivities before reporting
+  synthetic parameter-recovery or sample-size results for it.
 - Never use millitesla-range agreement alone to validate a sub-Earth-field claim.
+- Do not count a zero-field contrast that is zero by construction as an independent noisy
+  observation. Preserve shared-reference covariance when a measured contrast reuses one baseline.
+- An infinite-time reaction yield cannot stand in for a finite-time optical difference trace.
+  Require a separately identified transient propagator and observation operator before joining
+  those observables in one recovery study.
 - Optimization must remain uncertainty-aware and guarded against out-of-distribution
   sequences. A simulator optimum is not an experimental result.
 - Prefer primary sources. Mark preprints, non-peer-reviewed results, and unresolved conflicts
@@ -124,6 +141,10 @@ development must use these same commands rather than equivalent variants.
   provenance.
 - Make randomness explicit and seedable. Record model, code, data, and configuration versions
   for computational results.
+- Long-gap four-state readout propagation must use bounded, conservation-checked substeps; a single
+  matrix exponential across a stiff multi-second gap can exceed the declared population-conservation
+  tolerance. Any numerical renormalization must be bounded by that tolerance and reported as a
+  diagnostic, not used to conceal solver drift.
 - Corpus manifests reference content-addressed data; they do not embed large traces, predictions,
   or generated results. Concrete generated manifests remain in ignored output paths.
 - Filesystem lock and cleanup hardening assumes cooperative same-user writers that honor the lock.
